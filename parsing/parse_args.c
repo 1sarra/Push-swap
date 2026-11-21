@@ -95,12 +95,19 @@ static int	parse_argument(t_data *data, char *str)
 int	parse_args(t_data *data, int argc, char **argv)
 {
 	int	i;
+	int	result;
 
 	i = 1;
 	while (i < argc)
 	{
-		if (!parse_argument(data, argv[i]))
+		result = parse_flag(data, argv[i]);
+		if (result == -1)
 			return (0);
+		if (result == 0)
+		{
+			if (!parse_argument(data, argv[i]))
+				return (0);
+		}
 		i++;
 	}
 	return (1);

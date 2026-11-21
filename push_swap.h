@@ -12,6 +12,14 @@
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
+# define MODE_ADAPTIVE 0
+# define MODE_SIMPLE 1
+# define MODE_MEDIUM 2
+# define MODE_COMPLEX 3
+
+# define STRATEGY_SIMPLE 0
+# define STRATEGY_MEDIUM 1
+# define STRATEGY_COMPLEX 2
 
 # include <limits.h>
 # include <stdlib.h>
@@ -47,6 +55,7 @@ typedef struct s_data
 	int				size_b;
 	int				total_size;
 	double			disorder;
+	int				mode;
 	int				strategy;
 	int				bench;
 	t_counts		counts;
@@ -64,5 +73,15 @@ void				sb(t_data *data);
 void				ss(t_data *data);
 void				pa(t_data *data);
 void				pb(t_data *data);
+void				ra(t_data *data);
+void				rb(t_data *data);
+void				rr(t_data *data);
+void				rra(t_data *data);
+void				rrb(t_data *data);
+void				rrr(t_data *data);
 void				assign_index(t_stack *stack);
+double				compute_disorder(t_stack *stack);
+void				select_strategy(t_data *data);
+int					ft_strcmp(const char *s1, const char *s2);
+int					parse_flag(t_data *data, char *arg);
 #endif

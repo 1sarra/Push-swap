@@ -6,7 +6,7 @@
 /*   By: sjaradat <sjaradat@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 17:29:47 by sjaradat          #+#    #+#             */
-/*   Updated: 2026/11/19 15:52:02 by sjaradat         ###   ########.fr       */
+/*   Updated: 2026/11/21 14:46:36 by sjaradat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,7 @@
 
 int	main(int argc, char **argv)
 {
-	t_data		data;// data is the actual structure
-	
+	t_data	data;// data is the actual structure
 	data = (t_data){0}; // It initializes every member of t_data to zero
 	if (argc < 2)
 		return (0);
@@ -34,7 +33,11 @@ int	main(int argc, char **argv)
 		free_stack(&data.b);
 		return (1); // Program finished with an error.
 	}
+	assign_index(data.a);
+	data.disorder = compute_disorder(data.a);
+	select_strategy(&data); // Y &data : Because the function receives t_data * and needs to modify data.strategy.
 	free_stack(&data.a);
 	free_stack(&data.b);
 	return (0); // Program finished successfully.
+
 }
