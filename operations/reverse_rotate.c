@@ -31,13 +31,19 @@ static int	reverse_rotate_stack(t_stack **stack)
 void	rra(t_data *data)
 {
 	if (reverse_rotate_stack(&data->a))
+	{
 		data->counts.rra++;
+		write(1, "rra\n", 4);
+	}
 }
 
 void	rrb(t_data *data)
 {
 	if (reverse_rotate_stack(&data->b))
+	{
 		data->counts.rrb++;
+		write(1, "rrb\n", 4);
+	}
 }
 
 void	rrr(t_data *data)
@@ -48,5 +54,8 @@ void	rrr(t_data *data)
 	rotated_a = reverse_rotate_stack(&data->a);
 	rotated_b = reverse_rotate_stack(&data->b);
 	if (rotated_a || rotated_b)
+	{
 		data->counts.rrr++;
+		write(1, "rrr\n", 4);
+	}
 }

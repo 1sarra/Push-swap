@@ -11,6 +11,8 @@ SRCS = main.c \
        parsing/parse_args.c \
        parsing/validate_args.c \
        parsing/parse_flags.c \
+       sorting/simple_sort.c \
+       sorting/medium_sort.c \
        operations/swap.c \
        operations/rotate.c \
        operations/reverse_rotate.c \

@@ -12,18 +12,19 @@
 
 #include "../push_swap.h"
 
-static void	swap_stack(t_stack **stack)
+static int	swap_stack(t_stack **stack)
 {
 	t_stack	*first;
 	t_stack	*second;
 
 	if (!stack || !*stack || !(*stack)->next)
-		return ;
+		return (0);
 	first = *stack;
 	second = first->next;
 	first->next = second->next;
 	second->next = first;
 	*stack = second;
+	return (1);
 }
 
 void	sa(t_data *data)

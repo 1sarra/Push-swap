@@ -85,4 +85,6 @@ void				select_strategy(t_data *data);
 int					ft_strcmp(const char *s1, const char *s2);
 int					parse_flag(t_data *data, char *arg);
 int					find_min_position(t_stack *stack);
+void				simple_sort(t_data *data);
+void 				medium_sort(t_data *data);
 #endif

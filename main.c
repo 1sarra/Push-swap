@@ -33,11 +33,17 @@ int	main(int argc, char **argv)
 		free_stack(&data.b);
 		return (1); // Program finished with an error.
 	}
+	data.size_a = stack_size(data.a);
+	data.size_b = 0;
+	data.total_size = data.size_a;
 	assign_index(data.a);
 	data.disorder = compute_disorder(data.a);
 	select_strategy(&data); // Y &data : Because the function receives t_data * and needs to modify data.strategy.
+	if (data.strategy == STRATEGY_SIMPLE)
+    	simple_sort(&data);
+	else if (data.strategy == STRATEGY_MEDIUM)
+		medium_sort(&data);
 	free_stack(&data.a);
 	free_stack(&data.b);
 	return (0); // Program finished successfully.
-
 }

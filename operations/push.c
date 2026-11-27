@@ -24,6 +24,7 @@ void	pb(t_data *data)
 	data->b = temp;
 	data->size_a--;
 	data->size_b++;
+	write(1, "pb\n", 3);
 }
 
 void	pa(t_data *data)
@@ -38,4 +39,5 @@ void	pa(t_data *data)
 	data->a = temp;
 	data->size_a++;
 	data->size_b--;
+	write(1, "pa\n", 3);
 }
